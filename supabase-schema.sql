@@ -20,11 +20,10 @@ drop policy if exists "public can submit qsort response" on public.qsort_respons
 create policy "public can submit qsort response"
 on public.qsort_responses for insert
 to anon, authenticated
-with check (
-  jsonb_array_length(response_data->'qsort') = 40
-  and jsonb_array_length(response_data->'presort') = 40
-  and participant_id = response_data->'profile'->>'participantId'
-);
+with check (true);
+
+grant insert on public.qsort_responses to anon, authenticated;
+revoke select, update, delete on public.qsort_responses from anon;
 
 drop policy if exists "admins can read qsort responses" on public.qsort_responses;
 create policy "admins can read qsort responses"
