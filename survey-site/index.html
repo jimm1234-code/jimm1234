@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f37">
+  <title>문화콘텐츠학 박사과정 진학동기 Q-sort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Song+Myung&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="처음으로">
+      <span class="brand-mark">Q</span>
+      <span><strong>진학동기 Q-sort</strong><small>문화콘텐츠학 박사과정 주관성 연구</small></span>
+    </a>
+    <div class="progress-shell" aria-label="설문 진행률">
+      <a class="admin-link" href="admin.html">연구자 관리</a>
+      <span id="progress-label">1 / 6</span>
+      <div class="progress-track"><span id="progress-bar"></span></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="step active intro-step" data-step="0">
+      <div class="intro-copy">
+        <p class="eyebrow">RESEARCH PARTICIPATION</p>
+        <h1>박사과정 진학을 결정했던<br><em>당신의 관점</em>을 들려주세요.</h1>
+        <p class="lead">40개의 진술문을 중요도 순서가 아니라, 당시 나의 생각과 얼마나 일치했는지에 따라 분류하는 조사입니다.</p>
+        <dl class="study-facts">
+          <div><dt>예상 시간</dt><dd>약 15~20분</dd></div>
+          <div><dt>조사 방식</dt><dd>Q방법론 강제분포</dd></div>
+          <div><dt>대상</dt><dd>국내 문화콘텐츠학 박사과정 재학생</dd></div>
+        </dl>
+      </div>
+      <aside class="consent-panel">
+        <span class="section-number">01</span>
+        <h2>연구 참여 안내</h2>
+        <p>응답은 연구 목적으로만 사용됩니다. 참여는 자발적이며 제출 전 언제든 중단할 수 있습니다.</p>
+        <label class="check-row">
+          <input id="consent" type="checkbox">
+          <span>연구 안내를 읽었으며 자발적으로 참여하는 데 동의합니다.</span>
+        </label>
+        <button class="primary" data-next disabled>동의하고 시작하기</button>
+        <p class="fine-print">실제 조사 전 연구윤리 승인 내용, 연구자 연락처, 개인정보 처리방침을 반드시 확정해 주세요.</p>
+      </aside>
+    </section>
+
+    <section class="step content-step" data-step="1">
+      <div class="step-heading">
+        <span class="section-number">02</span>
+        <div><p class="eyebrow">PARTICIPANT PROFILE</p><h2>참여자 정보</h2><p>유형의 특성을 해석하기 위한 최소한의 배경정보입니다.</p></div>
+      </div>
+      <form id="profile-form" class="profile-grid">
+        <label><span>참여자 코드 <b>*</b></span><input name="participantId" required placeholder="예: P001" autocomplete="off"></label>
+        <label><span>재학 학기</span><select name="semester"><option value="">선택하지 않음</option><option>1~2학기</option><option>3~4학기</option><option>5학기 이상</option><option>수료</option></select></label>
+        <label><span>연령대</span><select name="ageGroup"><option value="">선택하지 않음</option><option>20대</option><option>30대</option><option>40대</option><option>50대</option><option>60대 이상</option></select></label>
+        <label><span>현재 직업</span><input name="occupation" placeholder="선택 입력"></label>
+        <label class="wide"><span>이전 전공 또는 주요 실무 분야</span><input name="background" placeholder="선택 입력"></label>
+      </form>
+      <div class="actions"><button class="secondary" data-prev>이전</button><button class="primary" data-next>다음</button></div>
+    </section>
+
+    <section class="step content-step" data-step="2">
+      <div class="step-heading">
+        <span class="section-number">03</span>
+        <div><p class="eyebrow">PRE-SORT</p><h2>먼저 세 묶음으로 나눠주세요</h2><p>카드를 읽고 박사과정 진학 당시의 생각과 비교해 빠르게 분류하세요.</p></div>
+      </div>
+      <div class="presort-toolbar">
+        <span>분류 완료 <strong id="presort-count">0</strong> / 40</span>
+        <button id="presort-reset" class="text-button" type="button">분류 초기화</button>
+      </div>
+      <div id="presort-card" class="statement-focus" aria-live="polite"></div>
+      <div class="pile-buttons" aria-label="진술문 분류">
+        <button type="button" data-pile="disagree"><span>−</span>동의하지 않음<small id="count-disagree">0개</small></button>
+        <button type="button" data-pile="neutral"><span>○</span>중립·판단 어려움<small id="count-neutral">0개</small></button>
+        <button type="button" data-pile="agree"><span>＋</span>동의함<small id="count-agree">0개</small></button>
+      </div>
+      <div class="actions"><button class="secondary" data-prev>이전</button><button class="primary" data-next disabled>Q-sort 보드로 이동</button></div>
+    </section>
+
+    <section class="step board-step" data-step="3">
+      <div class="board-heading">
+        <div><p class="eyebrow">FORCED DISTRIBUTION</p><h2>나의 관점을 분포표에 완성하세요</h2><p>각 칸의 정해진 수만큼 카드를 배치합니다. 카드를 선택한 뒤 원하는 열을 누르세요.</p></div>
+        <div class="board-status"><span>배치 완료</span><strong id="board-count">0 / 40</strong><button id="board-reset" class="text-button" type="button">보드 초기화</button></div>
+      </div>
+      <div class="sort-workspace">
+        <aside class="card-pool">
+          <h3>배치 대기 <span id="pool-count">40</span></h3>
+          <div class="pool-filters">
+            <button class="active" data-filter="all">전체</button><button data-filter="agree">동의</button><button data-filter="neutral">중립</button><button data-filter="disagree">비동의</button>
+          </div>
+          <div id="card-pool"></div>
+        </aside>
+        <div class="board-wrap">
+          <div class="axis-labels"><span>가장 동의하지 않음</span><span>가장 동의함</span></div>
+          <div id="q-board" class="q-board"></div>
+          <p class="board-hint">배치된 카드를 누르면 다시 대기 목록으로 돌아갑니다.</p>
+        </div>
+      </div>
+      <div class="actions board-actions"><button class="secondary" data-prev>이전</button><button class="primary" data-next disabled>사후 질문으로 이동</button></div>
+    </section>
+
+    <section class="step content-step" data-step="4">
+      <div class="step-heading">
+        <span class="section-number">05</span>
+        <div><p class="eyebrow">POST-SORT INTERVIEW</p><h2>극단에 배치한 이유를 들려주세요</h2><p>유형 해석에서 매우 중요한 자료입니다. 가능한 한 구체적으로 작성해 주세요.</p></div>
+      </div>
+      <div id="extreme-summary" class="extreme-summary"></div>
+      <div class="response-fields">
+        <label><span>가장 동의한 진술문들을 오른쪽 끝에 배치한 이유 <b>*</b></span><textarea id="reason-positive" required rows="5" placeholder="경험이나 계기를 포함해 작성해 주세요."></textarea></label>
+        <label><span>가장 동의하지 않은 진술문들을 왼쪽 끝에 배치한 이유 <b>*</b></span><textarea id="reason-negative" required rows="5" placeholder="그렇게 생각한 이유를 작성해 주세요."></textarea></label>
+        <label><span>진학동기에 관해 추가로 전하고 싶은 내용</span><textarea id="additional-comment" rows="4" placeholder="선택 입력"></textarea></label>
+      </div>
+      <div class="actions"><button class="secondary" data-prev>이전</button><button class="primary" data-next>응답 검토</button></div>
+    </section>
+
+    <section class="step content-step" data-step="5">
+      <div class="step-heading">
+        <span class="section-number">06</span>
+        <div><p class="eyebrow">REVIEW & SUBMIT</p><h2>제출 전 응답을 확인해 주세요</h2><p>제출된 응답은 연구자 전용 관리 시스템에 안전하게 저장됩니다.</p></div>
+      </div>
+      <div id="review-summary" class="review-summary"></div>
+      <label class="check-row final-check"><input id="final-confirm" type="checkbox"><span>응답 내용을 확인했으며 연구자료로 제출하는 데 동의합니다.</span></label>
+      <div class="actions"><button class="secondary" data-prev>이전</button><button id="submit-response" class="primary" disabled>응답 제출하기</button></div>
+      <div id="download-panel" class="download-panel" hidden>
+        <h3 id="submission-title">응답이 제출되었습니다</h3>
+        <p id="submission-message">소중한 응답에 감사드립니다. 필요하면 개인 보관용 파일을 내려받을 수 있습니다.</p>
+        <div><button id="download-json" class="primary">JSON 다운로드</button><button id="download-csv" class="secondary">CSV 다운로드</button><button id="new-response" class="text-button">새 응답 시작</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js"></script>
+  <script src="supabase.js"></script>
+  <script src="statements.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
