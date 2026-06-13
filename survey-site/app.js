@@ -191,8 +191,12 @@ $("#submit-response").addEventListener("click", async event => {
     }
     state.submissionId = result.submissionId; saveDraft();
     $("#submission-title").textContent = "응답이 제출되었습니다";
-    $("#submission-message").textContent = "소중한 응답에 감사드립니다. 필요하면 개인 보관용 파일을 내려받을 수 있습니다.";
+    $("#submission-message").textContent = "소중한 응답에 감사드립니다. 잠시 후 첫 화면으로 이동합니다.";
     toast("응답을 안전하게 제출했습니다.");
+    setTimeout(() => {
+      localStorage.removeItem("qsort-draft-v1");
+      location.href = "index.html";
+    }, 3000);
   } catch (error) {
     $("#submission-title").textContent = "서버 제출을 완료하지 못했습니다";
     $("#submission-message").textContent = `${error.message} 아래 파일을 내려받아 연구자에게 전달해 주세요.`;
