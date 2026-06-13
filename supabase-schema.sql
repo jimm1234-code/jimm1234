@@ -45,3 +45,5 @@ using (user_id = auth.uid());
 
 -- Supabase Authentication에서 관리자 사용자를 만든 후 아래 UUID를 교체하여 한 번 실행하세요.
 -- insert into public.qsort_admins (user_id) values ('관리자-auth-user-uuid');
+
+-- 참여자 코드를 제출 순서대로 자동 발급하려면 supabase-auto-participant-code.sql도 실행하세요.

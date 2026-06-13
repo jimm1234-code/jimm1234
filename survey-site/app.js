@@ -38,6 +38,7 @@ function collectProfile() {
   const form = $("#profile-form");
   if (!form.reportValidity()) return false;
   state.profile = Object.fromEntries(new FormData(form).entries());
+  state.profile.participantId = window.QsortSupabase?.enabled ? "" : `LOCAL_${Date.now()}`;
   return true;
 }
 
@@ -115,7 +116,7 @@ function renderReview() {
   }, {});
   const topArea = Object.entries(areaCounts).sort((a, b) => b[1] - a[1])[0];
   $("#review-summary").innerHTML = `<div class="review-list">
-    <div><span>참여자 코드</span><strong>${state.profile.participantId}</strong></div>
+    <div><span>참여자 코드</span><strong>제출 후 자동 발급</strong></div>
     <div><span>배치한 진술문</span><strong>${Object.keys(state.placements).length}개</strong></div>
     <div><span>가장 높은 영역 점수</span><strong>${topArea?.[0] ?? "-"} (${topArea?.[1] ?? 0})</strong></div>
   </div>`;
@@ -189,9 +190,11 @@ $("#submit-response").addEventListener("click", async event => {
       result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "서버에 응답을 저장하지 못했습니다.");
     }
-    state.submissionId = result.submissionId; saveDraft();
+    state.submissionId = result.submissionId;
+    state.profile.participantId = result.participantId || state.profile.participantId;
+    saveDraft();
     $("#submission-title").textContent = "응답이 제출되었습니다";
-    $("#submission-message").textContent = "소중한 응답에 감사드립니다. 잠시 후 첫 화면으로 이동합니다.";
+    $("#submission-message").textContent = `참여자 코드 ${state.profile.participantId}로 등록되었습니다. 잠시 후 첫 화면으로 이동합니다.`;
     toast("응답을 안전하게 제출했습니다.");
     setTimeout(() => {
       localStorage.removeItem("qsort-draft-v1");

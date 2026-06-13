@@ -16,17 +16,21 @@ window.QsortSupabase = (() => {
   return {
     enabled,
     async submit(payload) {
-      const response = await fetch(url("/rest/v1/qsort_responses"), {
+      const response = await fetch(url("/rest/v1/rpc/submit_qsort_response"), {
         method: "POST",
-        headers: { ...authHeaders(), Prefer: "return=minimal" },
-        body: JSON.stringify({
-          participant_id: payload.profile.participantId,
-          completed_at: payload.completedAt,
-          response_data: payload
-        })
+        headers: authHeaders(),
+        body: JSON.stringify({ p_response_data: payload })
       });
-      if (!response.ok) await json(response);
-      return { submissionId: crypto.randomUUID(), receivedAt: new Date().toISOString() };
+      let rows;
+      try {
+        rows = await json(response);
+      } catch (error) {
+        if (error.message.includes("submit_qsort_response")) {
+          throw new Error("자동 참여자 코드 설정이 아직 완료되지 않았습니다. 연구자에게 문의해 주세요.");
+        }
+        throw error;
+      }
+      return { submissionId: rows[0].submission_id, participantId: rows[0].participant_id, receivedAt: rows[0].received_at };
     },
     async login(email, password) {
       return json(await fetch(url("/auth/v1/token?grant_type=password"), {
