@@ -18,15 +18,15 @@ window.QsortSupabase = (() => {
     async submit(payload) {
       const response = await fetch(url("/rest/v1/qsort_responses"), {
         method: "POST",
-        headers: { ...authHeaders(), Prefer: "return=representation" },
+        headers: { ...authHeaders(), Prefer: "return=minimal" },
         body: JSON.stringify({
           participant_id: payload.profile.participantId,
           completed_at: payload.completedAt,
           response_data: payload
         })
       });
-      const rows = await json(response);
-      return { submissionId: rows[0].submission_id, receivedAt: rows[0].received_at };
+      if (!response.ok) await json(response);
+      return { submissionId: crypto.randomUUID(), receivedAt: new Date().toISOString() };
     },
     async login(email, password) {
       return json(await fetch(url("/auth/v1/token?grant_type=password"), {
