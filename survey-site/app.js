@@ -44,7 +44,7 @@ function collectProfile() {
 function renderPresort() {
   const card = statements[state.presortIndex];
   $("#presort-card").innerHTML = card
-    ? `<span class="card-number">${String(card.id).padStart(2, "0")}</span><div><p>${card.text}</p><small>${card.area}</small></div>`
+    ? `<span class="card-number">${String(card.id).padStart(2, "0")}</span><div><p>${card.text}</p></div>`
     : `<div><p>모든 진술문의 사전분류를 마쳤습니다.</p><small>각 묶음의 수를 확인한 뒤 Q-sort 보드로 이동하세요.</small></div>`;
   const values = Object.values(state.presort);
   ["agree", "neutral", "disagree"].forEach(p => $(`#count-${p}`).textContent = `${values.filter(v => v === p).length}개`);
@@ -77,7 +77,7 @@ function renderPool() {
   const available = statements.filter(s => !placed.has(s.id) && (state.filter === "all" || state.presort[s.id] === state.filter));
   $("#pool-count").textContent = statements.length - placed.size;
   $("#card-pool").innerHTML = available.map(s => `<button class="pool-card ${state.selectedId === s.id ? "selected" : ""}" data-id="${s.id}">
-    <p><span class="card-number">${String(s.id).padStart(2, "0")}</span>${s.text}</p><small>${s.area}</small>
+    <p><span class="card-number">${String(s.id).padStart(2, "0")}</span>${s.text}</p>
   </button>`).join("") || `<p class="fine-print">이 조건에 해당하는 대기 카드가 없습니다.</p>`;
 }
 
